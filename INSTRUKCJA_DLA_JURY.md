@@ -2,7 +2,7 @@
 
 Każdy krok wskazuje, co otworzyć i gdzie sprawdzić jedno wymaganie z treści zadania. Kroki 1–9 da się wykonać na samych plikach, bez uruchamiania czegokolwiek. Krok 10 to przejście całego procesu w prototypie.
 
-**Repozytorium:** https://github.com/jesiekjakub/AED
+**Repozytorium:** https://github.com/jesiekjakub/aed-hacknation
 
 ## Wymagania formalne
 
