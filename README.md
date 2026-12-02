@@ -1,6 +1,8 @@
 <p align="center"><img src="kampania/logo/logo_aed_na_ratunek.svg" alt="AED na ratunek" width="320"></p>
 
-# AED na ratunek: wykaz zbiorczy defibrylatorów w dane.gov.pl
+<h1 align="center">AED na ratunek: wykaz zbiorczy defibrylatorów w dane.gov.pl</h1>
+
+<p align="center"><a href="https://aed-na-ratunek.onrender.com/pl/aed"><b>Działające demo: aed-na-ratunek.onrender.com/pl/aed</b></a></p>
 
 **„Pokaż, gdzie jest AED. Każda minuta się liczy.”** Rozwiązanie zadania **„Misja AED – Dane na ratunek”** (Ministerstwo Cyfryzacji, HackNation 2026).
 
@@ -31,13 +33,13 @@ Przy nagłym zatrzymaniu krążenia liczy się każda minuta, a informacja o tym
 |---|---|
 | Prezentacja (PDF) | [`kampania/prezentacja_AED_na_ratunek.pdf`](kampania/prezentacja_AED_na_ratunek.pdf) |
 | Wzorcowy zakres danych (XLSX) | [`schemat/wzorcowy_zakres_danych_AED.xlsx`](schemat/wzorcowy_zakres_danych_AED.xlsx) |
-| Prototyp | strona `/pl/aed` i wykaz zbiorczy w lokalnym portalu (sekcja „Uruchomienie”), zrzuty w [`kampania/zrzuty/`](kampania/zrzuty/) |
+| Prototyp | strona `/pl/aed` w [demie online](https://aed-na-ratunek.onrender.com/pl/aed) (sekcja „Demo online”), wykaz zbiorczy w lokalnym portalu (sekcja „Uruchomienie”), zrzuty w [`kampania/zrzuty/`](kampania/zrzuty/) |
 | Kod źródłowy | [`backend/`](backend/), [`portal/`](portal/), [`crawler/`](crawler/) |
 | Logo (JPG, PNG, PDF + SVG) | [`kampania/logo/`](kampania/logo/) |
 | Księga znaku (PDF) | [`kampania/ksiega_znaku_AED_na_ratunek.pdf`](kampania/ksiega_znaku_AED_na_ratunek.pdf) |
 | Opis kampanii | [`kampania/opis_kampanii_AED_na_ratunek.pdf`](kampania/opis_kampanii_AED_na_ratunek.pdf) |
 
-**Bez uruchamiania:** zrzuty ekranu są w `kampania/zrzuty/`, a całość w prezentacji. **Z uruchomieniem:** lokalny portal http://localhost:4300/pl/aed i panel https://admin.mcod.local (sekcja „Uruchomienie”).
+**Bez uruchamiania:** stronę `/pl/aed` można obejrzeć w [demie online](https://aed-na-ratunek.onrender.com/pl/aed), zrzuty ekranu są w `kampania/zrzuty/`, a całość w prezentacji. **Z uruchomieniem:** lokalny portal http://localhost:4300/pl/aed i panel https://admin.mcod.local (sekcja „Uruchomienie”).
 
 ## Użyte technologie
 
@@ -66,6 +68,16 @@ Przy nagłym zatrzymaniu krążenia liczy się każda minuta, a informacja o tym
 | `dane_surowe/gminy/odkryte.json` | Wynik automatycznego przeglądu stron gmin (status każdej gminy) |
 | `crawler/` | Crawler, normalizacja, geokodowanie (PRG/GUGiK), walidator, eksport |
 | `kampania/` | Logo (`logo/`), księga znaku, opis kampanii, instrukcja dla dysponenta, prezentacja, zrzuty ekranu |
+| `render.yaml`, `render/proxy.mjs` | Wdrożenie demo online na Renderze: strona statyczna i proxy do dane.gov.pl |
+
+## Demo online
+
+**https://aed-na-ratunek.onrender.com/pl/aed** to frontend portalu ze stroną „Mapa AED”, wdrożony na Renderze z pliku `render.yaml`.
+
+- **Co działa:** mapa i lista 1279 AED, wyszukiwarka, filtry, „Pokaż najbliższy AED” oraz zakładki „Źródła danych”, „Dla dysponenta” (formularz i walidator pliku) i „Jakość danych”. Dane AED pochodzą z `portal/src/assets/aed`, a pozostałe treści portalu z produkcyjnego dane.gov.pl. To odpowiednik lokalnego `ng serve --configuration aed`.
+- **Czego nie ma:** wykazu zbiorczego jako tabeli. Tworzy go nasz backend (`/api/aggregated-aed-info`), a demo działa bez backendu. Tabelę pokazują zrzuty w `kampania/zrzuty/` i lokalny portal (sekcja „Uruchomienie”).
+- **Pierwsze wejście:** mapa i dane AED ładują się od razu. Stopka, okno RODO i wyszukiwarka danych pojawiają się z opóźnieniem do około minuty, bo darmowe proxy do dane.gov.pl zasypia po 15 minutach bez ruchu.
+- **Aktualizacja:** Render buduje stronę od nowa po każdym commicie do `main`, który zmienia `portal/` albo `render.yaml`.
 
 ## Zmiany w backendzie portalu (`backend/`)
 
